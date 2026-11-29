@@ -23,6 +23,7 @@ services:
         "PORTAINER_OAUTH_CLIENT_SECRET",
         "GRAFANA_OAUTH_CLIENT_SECRET",
         "IMMICH_OAUTH_CLIENT_SECRET",
+        "BESZEL_OAUTH_CLIENT_SECRET",
         "DOZZLE_OAUTH_CLIENT_SECRET",
       ]
     env_file:
@@ -170,6 +171,8 @@ secrets:
     file: ./secrets/services/GRAFANA_OAUTH_CLIENT_SECRET
   IMMICH_OAUTH_CLIENT_SECRET:
     file: ./secrets/services/IMMICH_OAUTH_CLIENT_SECRET
+  BESZEL_OAUTH_CLIENT_SECRET:
+    file: ./secrets/services/BESZEL_OAUTH_CLIENT_SECRET
   DOZZLE_OAUTH_CLIENT_SECRET:
     file: ./secrets/services/DOZZLE_OAUTH_CLIENT_SECRET
 
