@@ -2,6 +2,8 @@ definitions:
   user_attributes:
     immich_role:
       expression: '"Domain Power Users" in groups ? "admin" : "user"'
+    dozzle_roles:
+      expression: '"Domain Power Users" in groups ? ["all"] : ["download"]'
 
 identity_providers:  
   oidc:
@@ -27,11 +29,23 @@ identity_providers:
         custom_claims:
           immich_role:
             attribute: 'immich_role'
+      dozzle:
+        id_token:
+          - 'email'
+          - 'name'
+          - 'preferred_username'
+          - 'dozzle_roles'
+        custom_claims:
+          dozzle_roles:
+            attribute: 'dozzle_roles'
 
     scopes:
       immich:
         claims:
           - 'immich_role'
+      dozzle_roles:
+        claims:
+          - 'dozzle_roles'
 
     clients:
       - client_id: "mnDs7U359iJiBJLmHTkMDjIVeEoeAobQCa0NjDss"
@@ -423,6 +437,27 @@ identity_providers:
           - "profile"
           - "email"
           - "immich"
+        response_types:
+          - "code"
+        grant_types:
+          - "authorization_code"
+        access_token_signed_response_alg: "none"
+        userinfo_signed_response_alg: "none"
+        token_endpoint_auth_method: "client_secret_basic"
+      - client_id: "dozzle"
+        client_name: "Dozzle"
+        client_secret: '{{ secret "/run/secrets/DOZZLE_OAUTH_CLIENT_SECRET" }}'
+        claims_policy: "dozzle"
+        consent_mode: "implicit"
+        public: false
+        authorization_policy: "two_factor"
+        redirect_uris:
+          - "https://logs.intranet.xbhl.online/api/auth/callback"
+        scopes:
+          - "openid"
+          - "profile"
+          - "email"
+          - "dozzle_roles"
         response_types:
           - "code"
         grant_types:
