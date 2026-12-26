@@ -54,6 +54,7 @@ setup:generate-build-artifacts:
     - 'printf "%s\n" "${BESZEL_OAUTH_CLIENT_SECRET:?BESZEL_OAUTH_CLIENT_SECRET is not set}" > $BUILD_ARTIFACTS_DIR/secrets/services/BESZEL_OAUTH_CLIENT_SECRET'
     - 'printf "%s\n" "${DOZZLE_OAUTH_CLIENT_SECRET:?DOZZLE_OAUTH_CLIENT_SECRET is not set}" > $BUILD_ARTIFACTS_DIR/secrets/services/DOZZLE_OAUTH_CLIENT_SECRET'
     - 'printf "%s\n" "${ROMM_OAUTH_CLIENT_SECRET:?ROMM_OAUTH_CLIENT_SECRET is not set}" > $BUILD_ARTIFACTS_DIR/secrets/services/ROMM_OAUTH_CLIENT_SECRET'
+    - 'printf "%s\n" "${KANEO_OAUTH_CLIENT_SECRET:?KANEO_OAUTH_CLIENT_SECRET is not set}" > $BUILD_ARTIFACTS_DIR/secrets/services/KANEO_OAUTH_CLIENT_SECRET'
     # storage
     - 'printf "%s\n" "${STORAGE_PASSWORD:?STORAGE_PASSWORD is not set}" > $BUILD_ARTIFACTS_DIR/secrets/shared/STORAGE_PASSWORD'
     - 'printf "%s\n" "${STORAGE_ENCRYPTION_KEY:?STORAGE_ENCRYPTION_KEY is not set}" > $BUILD_ARTIFACTS_DIR/secrets/shared/STORAGE_ENCRYPTION_KEY'
