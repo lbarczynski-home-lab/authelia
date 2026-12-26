@@ -25,6 +25,7 @@ services:
         "IMMICH_OAUTH_CLIENT_SECRET",
         "BESZEL_OAUTH_CLIENT_SECRET",
         "DOZZLE_OAUTH_CLIENT_SECRET",
+        "ROMM_OAUTH_CLIENT_SECRET",
       ]
     env_file:
       - envs/db.env
@@ -175,4 +176,6 @@ secrets:
     file: ./secrets/services/BESZEL_OAUTH_CLIENT_SECRET
   DOZZLE_OAUTH_CLIENT_SECRET:
     file: ./secrets/services/DOZZLE_OAUTH_CLIENT_SECRET
+  ROMM_OAUTH_CLIENT_SECRET:
+    file: ./secrets/services/ROMM_OAUTH_CLIENT_SECRET
 

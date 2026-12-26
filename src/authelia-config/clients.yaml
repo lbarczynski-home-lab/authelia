@@ -44,6 +44,14 @@ identity_providers:
         custom_claims:
           dozzle_roles:
             attribute: 'dozzle_roles'
+      romm:
+        id_token:
+          - 'email'
+          - 'email_verified'
+          - 'name'
+          - 'preferred_username'
+          - 'groups'
+          - 'picture'
 
     scopes:
       immich:
@@ -486,6 +494,29 @@ identity_providers:
           - "profile"
           - "email"
           - "dozzle_roles"
+        response_types:
+          - "code"
+        grant_types:
+          - "authorization_code"
+        access_token_signed_response_alg: "none"
+        userinfo_signed_response_alg: "none"
+        token_endpoint_auth_method: "client_secret_basic"
+      - client_id: "romm"
+        client_name: "RomM"
+        client_secret: '{{ secret "/run/secrets/ROMM_OAUTH_CLIENT_SECRET" }}'
+        claims_policy: "romm"
+        consent_mode: "implicit"
+        public: false
+        authorization_policy: "two_factor"
+        require_pkce: true
+        pkce_challenge_method: "S256"
+        redirect_uris:
+          - "https://romm.intranet.xbhl.online/api/oauth/openid"
+        scopes:
+          - "openid"
+          - "profile"
+          - "email"
+          - "groups"
         response_types:
           - "code"
         grant_types:
