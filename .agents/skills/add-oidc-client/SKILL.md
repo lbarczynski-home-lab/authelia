@@ -24,12 +24,12 @@ Use Authelia's official **[OpenID Connect 1.0 Relying Party Client Integrations]
    ```yaml
    - 'printf "%s\n" "${<SERVICE>_OAUTH_CLIENT_SECRET:?<SERVICE>_OAUTH_CLIENT_SECRET is not set}" > $BUILD_ARTIFACTS_DIR/secrets/services/<SERVICE>_OAUTH_CLIENT_SECRET'
    ```
-4. **Asymmetric OIDC Secret Provisioning**: Idempotently provision `<SERVICE>_OAUTH_CLIENT_SECRET` (`home-lab/authelia` digest + `<project_path>` hex plaintext) via `agents/homelab/scripts/provision-oidc-secret.sh`:
+4. **Asymmetric OIDC Secret Provisioning**: Idempotently provision `<SERVICE>_OAUTH_CLIENT_SECRET` (`home-lab/authelia` digest + `<project_path>` hex plaintext) via `.agents/scripts/provision-oidc-secret.sh`:
    ```bash
    provision-oidc-secret.sh "<project_path>" "<SERVICE>_OAUTH_CLIENT_SECRET"
    ```
 
 ## 3. Validation & Verification
-- Validate modified YAML files via `validate-yaml.py` and `.gitlab-ci.yml` via `lint-gitlab-ci.sh` (`agents/homelab/scripts/`).
+- Validate modified YAML files via `validate-yaml.py` and `.gitlab-ci.yml` via `lint-gitlab-ci.sh` (`.agents/scripts/`).
 - Use branch `feat/<service>-oidc` (or `chore/<service>-oidc`) and Conventional Commit `feat(oidc): register <service> oidc client` (merge before deploying the consuming service).
 - Verify CI job `test:authelia:validate-config` passes and inspect its log trace to confirm zero `option 'client_secret' is plaintext` warnings for `<service>`.

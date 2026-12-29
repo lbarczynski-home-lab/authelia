@@ -31,7 +31,7 @@ flowchart LR
 
 - **Cloudflare Tunnel-Only Isolation**: Runs inside `authelia_internal_network` with zero published host ports and no attachment to the Traefik `proxy` network; `authelia-cloudflared` (`production` Compose profile, skipped in DinD CI) publishes `https://auth.xbhl.online` directly via Cloudflare Edge.
 - **Directory, Session & Storage Backing**: Resolves users and groups (`"Domain Power Users"` maps to downstream admin roles) against OpenLDAP on `nas.srv.xbhl.intranet`, storing `xbhl.online` SSO sessions in Redis and persistent user, WebAuthn, and OIDC state in PostgreSQL.
-- **Centralized OIDC 1.0 IdP & Traefik ForwardAuth**: Serves OIDC 1.0 relying parties and Traefik `forwardAuth` policies from Go-templated split configs (`src/authelia-config/`, `X_AUTHELIA_CONFIG_FILTERS=template`). Reference [Authelia OIDC Client Integrations](https://www.authelia.com/integration/openid-connect/clients/) for upstream app parameters and [`agents/skills/add-oidc-client/SKILL.md`](./agents/skills/add-oidc-client/SKILL.md) to onboard new clients.
+- **Centralized OIDC 1.0 IdP & Traefik ForwardAuth**: Serves OIDC 1.0 relying parties and Traefik `forwardAuth` policies from Go-templated split configs (`src/authelia-config/`, `X_AUTHELIA_CONFIG_FILTERS=template`). Reference [Authelia OIDC Client Integrations](https://www.authelia.com/integration/openid-connect/clients/) for upstream app parameters and [`.agents/skills/add-oidc-client/SKILL.md`](./.agents/skills/add-oidc-client/SKILL.md) to onboard new clients.
 
 ### External Credentials
 
