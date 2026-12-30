@@ -27,6 +27,7 @@ services:
         "DOZZLE_OAUTH_CLIENT_SECRET",
         "ROMM_OAUTH_CLIENT_SECRET",
         "KANEO_OAUTH_CLIENT_SECRET",
+        "CODER_OAUTH_CLIENT_SECRET",
       ]
     env_file:
       - envs/db.env
@@ -181,4 +182,6 @@ secrets:
     file: ./secrets/services/ROMM_OAUTH_CLIENT_SECRET
   KANEO_OAUTH_CLIENT_SECRET:
     file: ./secrets/services/KANEO_OAUTH_CLIENT_SECRET
+  CODER_OAUTH_CLIENT_SECRET:
+    file: ./secrets/services/CODER_OAUTH_CLIENT_SECRET
 
